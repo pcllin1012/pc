@@ -1,0 +1,46 @@
+#include <iostream>
+#include <vector>
+#include <string>
+
+int main() {
+    int N, Q;
+    std::cin >> N;
+
+    std::vector<int> arr(N);
+    for (int i = 0; i < N; ++i) {
+        std::cin >> arr[i];
+    }
+
+    int maxVal = arr[0];
+    int minVal = arr[0];
+    long long sumVal = 0;
+
+    for (int x : arr) {
+        if (x > maxVal) maxVal = x;
+        if (x < minVal) minVal = x;
+        sumVal += x;
+    }
+
+    std::cin >> Q;
+
+    while (Q--) {
+        std::string op;
+        std::cin >> op;
+
+        if (op == "max") {
+            std::cout << maxVal << '\n';
+        } else if (op == "min") {
+            std::cout << minVal << '\n';
+        } else if (op == "sum") {
+            std::cout << sumVal << '\n';
+        } else if (op == "get") {
+            int idx;
+            std::cin >> idx;
+            std::cout << arr[idx] << '\n';
+        }
+    }
+
+    return 0;
+}
+
+
